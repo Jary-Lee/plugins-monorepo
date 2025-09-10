@@ -1,9 +1,29 @@
 import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import axios from 'axios'
+
+const getApiData = async () => {
+  const response = await axios.get(
+    'https://jsonplaceholder.typicode.com/todos/1'
+  )
+  return response.data
+}
 
 const App = () => {
   const [count, setCount] = useState(0)
+
+  const { data, isLoading, error } = useSuspenseQuery({
+    queryKey: ['todo'],
+    queryFn: getApiData,
+  })
+
+  if (isLoading) return <div>Loading...</div>
+  if (error instanceof Error)
+    return <div className="text-red-500">Error: {error.message}</div>
+
+  console.log('Fetched Data:', data)
 
   return (
     <div className="min-h-screen flex-center">

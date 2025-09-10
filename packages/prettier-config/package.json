@@ -5,5 +5,8 @@
   "main": "index.js",
   "exports": {
     ".": "./index.js"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2"
   }
 }
